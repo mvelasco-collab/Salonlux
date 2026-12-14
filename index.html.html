@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalonLux — Gestión de Peluquería y Estilismo</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA DE DISEÑO EDITORIAL — SALONLUX
+           Paleta: Crema cálido (#FAF7F5), Ciruela profundo (#3B1C32),
+                   Oro rosado (#B76E79) y Dorado champán (#C59B27)
+           ========================================================================== */
+        :root {
+            --bg-cream: #FAF7F5;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F4EEEA;
+            --plum-dark: #3B1C32;
+            --plum-mid: #522846;
+            --rose-gold: #B76E79;
+            --rose-gold-hover: #9E5963;
+            --rose-gold-soft: #F9ECEE;
+            --champagne: #C59B27;
+            --champagne-soft: #FBF6E6;
+
+            --text-primary: #261822;
+            --text-secondary: #5E4B56;
+            --text-muted: #8C7A84;
+            --text-inverse: #FAF7F5;
+
+            --border-color: #E8DFD9;
+            --border-strong: #D6C7BE;
+
+            /* Estados de turnos */
+            --status-pend-bg: #FEF3C7;
+            --status-pend-text: #92400E;
+            --status-conf-bg: #FCE7F3;
+            --status-conf-text: #831843;
+            --status-done-bg: #DCFCE7;
+            --status-done-text: #166534;
+
+            --danger: #B91C1C;
+            --danger-bg: #FEE2E2;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 2px 8px rgba(59, 28, 50, 0.05);
+            --shadow-md: 0 8px 24px rgba(59, 28, 50, 0.09);
+            --transition: all 0.2s ease;
+        }
+
+        /* ==========================================================================
+           RESET Y TIPOGRAFÍA
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-primary);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .font-serif {
+            font-family: Georgia, "Times New Roman", Times, serif;
+        }
+
+        /* ==========================================================================
+           CABECERA EDITORIAL
+           ========================================================================== */
+        header {
+            background: linear-gradient(135deg, var(--plum-dark) 0%, var(--plum-mid) 100%);
+            color: var(--text-inverse);
+            padding: 1.2rem 1.5rem;
+            border-bottom: 3px solid var(--champagne);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-inner {
+            max-width: 1380px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-cream);
+            color: var(--plum-dark);
+            border: 2px solid var(--champagne);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        .brand-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: #FFFFFF;
+        }
+
+        .brand-pill {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            background-color: rgba(197, 155, 39, 0.2);
+            color: #F6DF98;
+            border: 1px solid rgba(197, 155, 39, 0.45);
+        }
+
+        .brand-subtitle {
+            font-size: 0.84rem;
+            color: #E2D4DC;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        /* ==========================================================================
+           BOTONES
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.62rem 1.05rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .btn-plum {
+            background-color: var(--plum-dark);
+            color: #FFFFFF;
+        }
+        .btn-plum:hover {
+            background-color: var(--plum-mid);
+        }
+
+        .btn-rosegold {
+            background-color: var(--rose-gold);
+            color: #FFFFFF;
+        }
+        .btn-rosegold:hover {
+            background-color: var(--rose-gold-hover);
+        }
+
+        .btn-ghost-light {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #FAF7F5;
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        .btn-ghost-light:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover {
+            background-color: var(--bg-subtle);
+            border-color: var(--border-strong);
+        }
+
+        .btn-rosegold-soft {
+            background-color: var(--rose-gold-soft);
+            color: var(--plum-dark);
+            border-color: #EBCAD0;
+        }
+        .btn-rosegold-soft:hover {
+            background-color: #F3DCE0;
+        }
+
+        .btn-danger-soft {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+        }
+        .btn-danger-soft:hover {
+            background-color: #FECACA;
+        }
+
+        .btn-sm {
+            padding: 0.38rem 0.72rem;
+            font-size: 0.78rem;
+        }
+
+        /* ==========================================================================
+           CONTENEDOR PRINCIPAL Y TARJETAS KPI
+           ========================================================================== */
+        main {
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 1rem;
+        }
+
+        .kpi-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--plum-dark);
+        }
+
+        .kpi-card.rosegold::before {
+            background-color: var(--rose-gold);
+        }
+
+        .kpi-card.champagne::before {
+            background-color: var(--champagne);
+        }
+
+        .kpi-card.emerald::before {
+            background-color: #15803D;
+        }
+
+        .kpi-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-value {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .kpi-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--plum-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kpi-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* ==========================================================================
+           PESTAÑAS MÓVIL / TABLET
+           ========================================================================== */
+        .mobile-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background-color: var(--bg-surface);
+            padding: 0.4rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 1080px) {
+            .mobile-tabs {
+                display: none;
+            }
+        }
+
+        .mobile-tab-btn {
+            flex: 1;
+            padding: 0.65rem 0.9rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .mobile-tab-btn.active {
+            background-color: var(--plum-dark);
+            color: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           WORKSPACE PRINCIPAL DE DOS COLUMNAS
+           ========================================================================== */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 1080px) {
+            .workspace-grid {
+                grid-template-columns: 1fr 1.15fr;
+                align-items: start;
+            }
+        }
+
+        .module-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        @media (max-width: 1079px) {
+            .module-column.mobile-hidden {
+                display: none;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.15rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background-color: var(--rose-gold-soft);
+            border: 1px solid #EBCAD0;
+            color: var(--plum-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .card-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .count-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.24rem 0.68rem;
+            border-radius: 999px;
+            background-color: var(--bg-subtle);
+            color: var(--plum-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ==========================================================================
+           FORMULARIOS
+           ========================================================================== */
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+        }
+
+        @media (min-width: 560px) {
+            .form-row-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.32rem;
+        }
+
+        label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.64rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-cream);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            background-color: var(--bg-surface);
+            border-color: var(--rose-gold);
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.16);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        /* ==========================================================================
+           BUSCADOR Y TARJETAS DE CLIENTES
+           ========================================================================== */
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-box input {
+            padding-left: 2.35rem;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .items-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .client-card {
+            background-color: var(--bg-cream);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--rose-gold);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .client-card:hover {
+            background-color: var(--bg-surface);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .client-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .client-name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .client-phone {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-top: 0.12rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .hair-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.22rem 0.62rem;
+            border-radius: 999px;
+            background-color: var(--champagne-soft);
+            color: #7D5E0E;
+            border: 1px solid #EBD79B;
+            white-space: nowrap;
+        }
+
+        .client-pref {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--plum-dark);
+        }
+
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 0.55rem 0.75rem;
+            font-size: 0.81rem;
+            color: var(--text-secondary);
+        }
+
+        .formula-box strong {
+            color: var(--plum-dark);
+        }
+
+        .client-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ==========================================================================
+           FILTROS Y TARJETAS DE TURNOS / CITAS
+           ========================================================================== */
+        .filters-panel {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+        }
+
+        @media (min-width: 640px) {
+            .filters-panel {
+                grid-template-columns: repeat(3, 1fr) auto;
+                align-items: end;
+            }
+        }
+
+        .filters-panel .form-group label {
+            font-size: 0.68rem;
+        }
+
+        .filters-panel input, .filters-panel select {
+            padding: 0.48rem 0.65rem;
+            font-size: 0.82rem;
+            background-color: var(--bg-surface);
+        }
+
+        .appt-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--plum-dark);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            transition: var(--transition);
+        }
+
+        .appt-card:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .appt-card.status-Pendiente {
+            border-left-color: var(--champagne);
+        }
+
+        .appt-card.status-Confirmada {
+            border-left-color: var(--rose-gold);
+        }
+
+        .appt-card.status-Completada {
+            border-left-color: #15803D;
+            background-color: #FCFBF9;
+        }
+
+        .appt-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .appt-datetime {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--plum-dark);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 0.24rem 0.62rem;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.22rem 0.62rem;
+            border-radius: 999px;
+        }
+
+        .status-badge.Pendiente {
+            background-color: var(--status-pend-bg);
+            color: var(--status-pend-text);
+        }
+
+        .status-badge.Confirmada {
+            background-color: var(--status-conf-bg);
+            color: var(--status-conf-text);
+        }
+
+        .status-badge.Completada {
+            background-color: var(--status-done-bg);
+            color: var(--status-done-text);
+        }
+
+        .appt-main-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .appt-service {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .appt-client-line {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin-top: 0.12rem;
+        }
+
+        .appt-price-pill {
+            text-align: right;
+            background-color: var(--champagne-soft);
+            border: 1px solid #EBD79B;
+            padding: 0.3rem 0.65rem;
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+        }
+
+        .appt-price {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--plum-dark);
+        }
+
+        .appt-duration {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .appt-notes {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background-color: var(--bg-cream);
+            padding: 0.45rem 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .appt-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.55rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stylist-chip {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--plum-dark);
+        }
+
+        .appt-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.38rem;
+        }
+
+        /* ==========================================================================
+           ESTADOS VACÍOS, TOASTS Y MODAL
+           ========================================================================== */
+        .empty-state {
+            text-align: center;
+            padding: 2.25rem 1rem;
+            background-color: var(--bg-cream);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: none;
+            max-width: 360px;
+        }
+
+        .toast {
+            background-color: var(--plum-dark);
+            color: #FFFFFF;
+            padding: 0.8rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--champagne);
+            animation: slideUp 0.25s ease forwards;
+        }
+
+        .toast.warning {
+            border-left-color: #F59E0B;
+            background-color: #451A03;
+        }
+
+        .toast.error {
+            border-left-color: #EF4444;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(38, 24, 34, 0.55);
+            backdrop-filter: blur(2px);
+            z-index: 90;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            max-width: 420px;
+            width: 100%;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .modal-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+        }
+
+        footer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notificaciones Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirm-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3 id="modal-title" class="modal-title">Confirmar acción</h3>
+            <p id="modal-text" class="modal-text">¿Deseas continuar?</p>
+            <div class="modal-buttons">
+                <button type="button" id="modal-cancel" class="btn btn-outline">Cancelar</button>
+                <button type="button" id="modal-confirm" class="btn btn-danger-soft">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         CABECERA SUPERIOR
+         ====================================================================== -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <!-- SVG Tijeras y Destello Editorial -->
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="3"></circle>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                        <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                        <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title-wrap">
+                        <h1 class="brand-title">SalonLux</h1>
+                        <span class="brand-pill">Atelier &amp; Hair Studio</span>
+                    </div>
+                    <p class="brand-subtitle">Registro de Clientes y Agenda de Estilismo</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="btn btn-ghost-light" onclick="loadSampleSalonData()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1"/>
+                    </svg>
+                    Cargar datos de ejemplo
+                </button>
+                <button type="button" class="btn btn-rosegold" onclick="exportSalonJSON()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Exportar respaldo JSON
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         CONTENIDO PRINCIPAL
+         ====================================================================== -->
+    <main>
+        <!-- Barra de Indicadores KPI en Tiempo Real -->
+        <section class="kpi-grid" aria-label="Indicadores principales del salón">
+            <div class="kpi-card">
+                <div>
+                    <div class="kpi-label">Total de Clientes</div>
+                    <div id="kpi-clients" class="kpi-value">0</div>
+                    <div class="kpi-sub">Fichas técnicas activas</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="kpi-card rosegold">
+                <div>
+                    <div class="kpi-label">Turnos Hoy / Próximos</div>
+                    <div id="kpi-upcoming" class="kpi-value">0</div>
+                    <div id="kpi-today-sub" class="kpi-sub">0 turnos agendados hoy</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="kpi-card emerald">
+                <div>
+                    <div class="kpi-label">Servicios Confirmados</div>
+                    <div id="kpi-confirmed" class="kpi-value">0</div>
+                    <div class="kpi-sub">Turnos listos para atención</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="kpi-card champagne">
+                <div>
+                    <div class="kpi-label">Facturación Estimada</div>
+                    <div id="kpi-revenue" class="kpi-value">$0</div>
+                    <div class="kpi-sub">Ingresos proyectados en agenda</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selector de Pestañas para Móvil / Tablet -->
+        <div class="mobile-tabs">
+            <button type="button" id="mob-tab-clients" class="mobile-tab-btn active" onclick="switchMobileView('clients')">
+                Clientes y Ficha Técnica
+            </button>
+            <button type="button" id="mob-tab-agenda" class="mobile-tab-btn" onclick="switchMobileView('agenda')">
+                Agendamiento y Turnos
+            </button>
+        </div>
+
+        <!-- ==================================================================
+             ÁREA DE DOS COLUMNAS: CLIENTES (IZQ) Y AGENDA (DER)
+             ================================================================== -->
+        <div class="workspace-grid">
+            <!-- MÓDULO 1: REGISTRO Y FICHA TÉCNICA DE CLIENTES -->
+            <section id="col-clients" class="module-column">
+                <!-- Formulario de Registro de Clientes -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <line x1="20" y1="8" x2="20" y2="14"/>
+                                    <line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="card-title">Registro y Ficha Técnica</h2>
+                                <p class="card-subtitle">Diagnóstico capilar y fórmulas personalizadas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="client-form" class="form-stack">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="client-name">Nombre completo *</label>
+                                <input type="text" id="client-name" placeholder="Ej. Valentina Mendoza" required maxlength="65">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-phone">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="client-phone" placeholder="Ej. +593 99 412 8890" required maxlength="30">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="client-hair">Tipo de cabello *</label>
+                                <select id="client-hair" required>
+                                    <option value="Liso">Liso</option>
+                                    <option value="Ondulado">Ondulado</option>
+                                    <option value="Rizado">Rizado</option>
+                                    <option value="Afro / Muy rizado">Afro / Muy rizado</option>
+                                    <option value="Teñido / Decolorado">Teñido / Decolorado</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-pref">Preferencia de servicio *</label>
+                                <select id="client-pref" required>
+                                    <option value="Corte y Styling">Corte y Styling</option>
+                                    <option value="Coloración Completa">Coloración Completa</option>
+                                    <option value="Balayage / Mechas">Balayage / Mechas</option>
+                                    <option value="Alisado / Keratina">Alisado / Keratina</option>
+                                    <option value="Tratamiento Capilar Hidratante">Tratamiento Capilar Hidratante</option>
+                                    <option value="Peinado de Evento">Peinado de Evento</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="client-formula">Ficha técnica / Fórmula de color o alergias</label>
+                            <textarea id="client-formula" placeholder="Ej. Tinte 7.1 + 20 vol en raíz, matiz 9.12 en puntas. Cuero cabelludo sensible." maxlength="260"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-plum" style="width: 100%; padding: 0.75rem;">
+                            Guardar Ficha de Cliente
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Directorio y Buscador de Clientes -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="card-title">Fichero de Clientes</h2>
+                                <p class="card-subtitle">Consulta fórmulas y agenda turnos directos</p>
+                            </div>
+                        </div>
+                        <span id="clients-count" class="count-badge">0 clientes</span>
+                    </div>
+
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="client-search" placeholder="Buscar por nombre, teléfono o fórmula técnica...">
+                    </div>
+
+                    <div id="clients-list" class="items-stack">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÓDULO 2: AGENDAMIENTO Y CONTROL DE TURNOS -->
+            <section id="col-agenda" class="module-column mobile-hidden">
+                <!-- Formulario de Reserva de Turno -->
+                <div id="booking-card" class="card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                    <line x1="12" y1="14" x2="12" y2="18"/>
+                                    <line x1="10" y1="16" x2="14" y2="16"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="card-title">Agendar Nuevo Turno</h2>
+                                <p class="card-subtitle">Reserva con detección automática de disponibilidad</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="appt-form" class="form-stack">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="appt-client">Cliente registrado *</label>
+                                <select id="appt-client" required>
+                                    <option value="">Selecciona un cliente...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appt-service">Servicio de estilismo *</label>
+                                <select id="appt-service" required>
+                                    <option value="Corte y Styling">Corte y Styling — $25 (45 min)</option>
+                                    <option value="Coloración Completa">Coloración Completa — $65 (120 min)</option>
+                                    <option value="Balayage / Mechas">Balayage / Mechas — $95 (180 min)</option>
+                                    <option value="Alisado / Keratina">Alisado / Keratina — $80 (150 min)</option>
+                                    <option value="Tratamiento Capilar Hidratante">Tratamiento Capilar Hidratante — $35 (60 min)</option>
+                                    <option value="Peinado de Evento">Peinado de Evento — $40 (60 min)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="appt-stylist">Estilista asignado *</label>
+                                <select id="appt-stylist" required>
+                                    <option value="Valeria M. - Colorista">Valeria M. - Colorista</option>
+                                    <option value="Mateo R. - Corte & Estilo">Mateo R. - Corte &amp; Estilo</option>
+                                    <option value="Camila S. - Tratamientos">Camila S. - Tratamientos</option>
+                                    <option value="Sofía G. - Estilista Senior">Sofía G. - Estilista Senior</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row-2" style="gap: 0.6rem;">
+                                <div class="form-group">
+                                    <label for="appt-date">Fecha *</label>
+                                    <input type="date" id="appt-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appt-time">Hora *</label>
+                                    <input type="time" id="appt-time" value="10:00" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appt-notes">Notas de la cita (diagnóstico previo o solicitud)</label>
+                            <input type="text" id="appt-notes" placeholder="Ej. Revisar porosidad antes de decolorar; traer referencia de tono." maxlength="140">
+                        </div>
+
+                        <button type="submit" class="btn btn-rosegold" style="width: 100%; padding: 0.75rem;">
+                            Confirmar Reserva en Agenda
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Control y Filtros de Agenda -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="card-title">Agenda de Turnos</h2>
+                                <p class="card-subtitle">Control de estados e ingresos estimados</p>
+                            </div>
+                        </div>
+                        <span id="appts-count" class="count-badge">0 turnos</span>
+                    </div>
+
+                    <!-- Barra de Filtros -->
+                    <div class="filters-panel">
+                        <div class="form-group">
+                            <label for="filter-date">Fecha</label>
+                            <input type="date" id="filter-date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-status">Estado</label>
+                            <select id="filter-status">
+                                <option value="ALL">Todos</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Confirmada">Confirmada</option>
+                                <option value="Completada">Completada</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-stylist">Estilista</label>
+                            <select id="filter-stylist">
+                                <option value="ALL">Todos los estilistas</option>
+                                <option value="Valeria M. - Colorista">Valeria M. - Colorista</option>
+                                <option value="Mateo R. - Corte & Estilo">Mateo R. - Corte &amp; Estilo</option>
+                                <option value="Camila S. - Tratamientos">Camila S. - Tratamientos</option>
+                                <option value="Sofía G. - Estilista Senior">Sofía G. - Estilista Senior</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn btn-outline btn-sm" onclick="clearAgendaFilters()" style="height: 36px;">
+                            Limpiar
+                        </button>
+                    </div>
+
+                    <div id="appts-list" class="items-stack">
+                        <!-- Turnos renderizados dinámicamente -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <strong>SalonLux — Gestión de Peluquería y Estilismo</strong> &middot; Sistema autocontenido listo para GitHub Pages. Datos guardados automáticamente en tu navegador (<code>salonlux_data_v1</code>).
+    </footer>
+
+    <!-- ======================================================================
+         LÓGICA DE LA APLICACIÓN (JAVASCRIPT PURO SIN DEPENDENCIAS)
+         ====================================================================== -->
+    <script>
+        const STORAGE_KEY = 'salonlux_data_v1';
+
+        // Catálogo oficial de servicios con tarifas y duración estimada
+        const SERVICES_CATALOG = {
+            'Corte y Styling': { price: 25, duration: 45 },
+            'Coloración Completa': { price: 65, duration: 120 },
+            'Balayage / Mechas': { price: 95, duration: 180 },
+            'Alisado / Keratina': { price: 80, duration: 150 },
+            'Tratamiento Capilar Hidratante': { price: 35, duration: 60 },
+            'Peinado de Evento': { price: 40, duration: 60 }
+        };
+
+        let salonState = {
+            clients: [],
+            appointments: []
+        };
+
+        // Obtener fecha local YYYY-MM-DD
+        function getTodayISO() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset();
+            const local = new Date(now.getTime() - offset * 60000);
+            return local.toISOString().split('T')[0];
+        }
+
+        function addDaysISO(days) {
+            const now = new Date();
+            now.setDate(now.getDate() + days);
+            const offset = now.getTimezoneOffset();
+            const local = new Date(now.getTime() - offset * 60000);
+            return local.toISOString().split('T')[0];
+        }
+
+        function formatDateReadable(iso) {
+            if (!iso) return '';
+            const [y, m, d] = iso.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substring(2, 6);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ======================================================================
+        // PERSISTENCIA EN LOCALSTORAGE
+        // ======================================================================
+        function persistData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(salonState));
+            } catch (err) {
+                console.error('Error guardando datos en localStorage:', err);
+            }
+        }
+
+        function hydrateData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.clients) && Array.isArray(parsed.appointments)) {
+                        salonState = parsed;
+                        return true;
+                    }
+                }
+            } catch (err) {
+                console.error('Error leyendo localStorage:', err);
+            }
+            return false;
+        }
+
+        // ======================================================================
+        // NOTIFICACIONES TOAST Y MODAL DE CONFIRMACIÓN
+        // ======================================================================
+        function showToast(message, variant = 'default') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${variant}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3400);
+        }
+
+        function openConfirmModal(title, description, onConfirm) {
+            const backdrop = document.getElementById('confirm-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-text').textContent = description;
+            backdrop.classList.add('open');
+
+            const btnConfirm = document.getElementById('modal-confirm');
+            const btnCancel = document.getElementById('modal-cancel');
+
+            const close = () => {
+                backdrop.classList.remove('open');
+                btnConfirm.onclick = null;
+                btnCancel.onclick = null;
+            };
+
+            btnCancel.onclick = close;
+            btnConfirm.onclick = () => {
+                close();
+                onConfirm();
+            };
+        }
+
+        // ======================================================================
+        // PESTAÑAS RESPONSIVAS EN MÓVIL / TABLET
+        // ======================================================================
+        function switchMobileView(view) {
+            const colClients = document.getElementById('col-clients');
+            const colAgenda = document.getElementById('col-agenda');
+            const tabClients = document.getElementById('mob-tab-clients');
+            const tabAgenda = document.getElementById('mob-tab-agenda');
+
+            if (view === 'clients') {
+                colClients.classList.remove('mobile-hidden');
+                colAgenda.classList.add('mobile-hidden');
+                tabClients.classList.add('active');
+                tabAgenda.classList.remove('active');
+            } else {
+                colClients.classList.add('mobile-hidden');
+                colAgenda.classList.remove('mobile-hidden');
+                tabClients.classList.remove('active');
+                tabAgenda.classList.add('active');
+            }
+        }
+
+        // ======================================================================
+        // RENDERIZADO GLOBAL Y CÁLCULO DE KPIS
+        // ======================================================================
+        function renderAll() {
+            updateKPIs();
+            renderClients();
+            syncClientDropdown();
+            renderAppointments();
+            persistData();
+        }
+
+        function updateKPIs() {
+            const today = getTodayISO();
+            const totalClients = salonState.clients.length;
+
+            // Turnos programados hoy o próximos (no completados o desde hoy en adelante)
+            const upcomingAppts = salonState.appointments.filter(a => a.date >= today && a.status !== 'Completada');
+            const todayAppts = salonState.appointments.filter(a => a.date === today);
+
+            // Servicios confirmados
+            const confirmedCount = salonState.appointments.filter(a => a.status === 'Confirmada').length;
+
+            // Facturación estimada total en agenda
+            const totalRevenue = salonState.appointments.reduce((sum, a) => {
+                const serviceInfo = SERVICES_CATALOG[a.service] || { price: 0 };
+                return sum + (Number(a.price) || serviceInfo.price);
+            }, 0);
+
+            document.getElementById('kpi-clients').textContent = totalClients;
+            document.getElementById('kpi-upcoming').textContent = upcomingAppts.length;
+            document.getElementById('kpi-today-sub').textContent = `${todayAppts.length} ${todayAppts.length === 1 ? 'turno agendado' : 'turnos agendados'} hoy`;
+            document.getElementById('kpi-confirmed').textContent = confirmedCount;
+            document.getElementById('kpi-revenue').textContent = `$${totalRevenue.toLocaleString('es-ES')}`;
+        }
+
+        // ======================================================================
+        // MÓDULO 1: RENDERIZADO Y ACCIONES DE CLIENTES
+        // ======================================================================
+        function renderClients() {
+            const container = document.getElementById('clients-list');
+            const query = document.getElementById('client-search').value.trim().toLowerCase();
+
+            const filtered = salonState.clients.filter(c =>
+                c.name.toLowerCase().includes(query) ||
+                c.phone.toLowerCase().includes(query) ||
+                (c.formula && c.formula.toLowerCase().includes(query)) ||
+                c.hairType.toLowerCase().includes(query)
+            );
+
+            document.getElementById('clients-count').textContent = `${filtered.length} de ${salonState.clients.length}`;
+
+            if (salonState.clients.length === 0) {
+                container.innerHTML = `<div class="empty-state">Aún no hay clientes registrados.<br>Completa el formulario superior o pulsa <strong>"Cargar datos de ejemplo"</strong>.</div>`;
+                return;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state">No hay coincidencias para "<strong>${escapeHtml(query)}</strong>".</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(client => `
+                <article class="client-card">
+                    <div class="client-top">
+                        <div>
+                            <div class="client-name">${escapeHtml(client.name)}</div>
+                            <div class="client-phone">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                ${escapeHtml(client.phone)}
+                            </div>
+                        </div>
+                        <span class="hair-tag">${escapeHtml(client.hairType)}</span>
+                    </div>
+
+                    <div class="client-pref">Servicio habitual: ${escapeHtml(client.preferredService)}</div>
+
+                    ${client.formula ? `
+                        <div class="formula-box">
+                            <strong>Fórmula / Notas:</strong> ${escapeHtml(client.formula)}
+                        </div>
+                    ` : ''}
+
+                    <div class="client-actions">
+                        <button type="button" class="btn btn-rosegold-soft btn-sm" onclick="quickBookClient('${client.id}')">
+                            Agendar turno
+                        </button>
+                        <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteClient('${client.id}')">
+                            Eliminar
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function syncClientDropdown() {
+            const select = document.getElementById('appt-client');
+            const currentVal = select.value;
+
+            if (salonState.clients.length === 0) {
+                select.innerHTML = `<option value="">Registra primero un cliente...</option>`;
+                return;
+            }
+
+            select.innerHTML = `<option value="">Selecciona un cliente...</option>` +
+                salonState.clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.hairType)})</option>`).join('');
+
+            if (salonState.clients.some(c => c.id === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        // Registrar nuevo cliente
+        document.getElementById('client-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const hairType = document.getElementById('client-hair').value;
+            const preferredService = document.getElementById('client-pref').value;
+            const formula = document.getElementById('client-formula').value.trim();
+
+            if (!name || !phone) {
+                showToast('Por favor completa el nombre y el teléfono del cliente.', 'error');
+                return;
+            }
+
+            salonState.clients.unshift({
+                id: generateId(),
+                name,
+                phone,
+                hairType,
+                preferredService,
+                formula
+            });
+
+            this.reset();
+            showToast(`Ficha de "${name}" guardada correctamente.`);
+            renderAll();
+        });
+
+        // Botón directo "Agendar turno" desde tarjeta de cliente
+        function quickBookClient(clientId) {
+            const client = salonState.clients.find(c => c.id === clientId);
+            if (!client) return;
+
+            // En móvil cambia automáticamente a la pestaña de agenda
+            if (window.innerWidth < 1080) {
+                switchMobileView('agenda');
+            }
+
+            syncClientDropdown();
+            const clientSelect = document.getElementById('appt-client');
+            const serviceSelect = document.getElementById('appt-service');
+
+            clientSelect.value = client.id;
+            if (SERVICES_CATALOG[client.preferredService]) {
+                serviceSelect.value = client.preferredService;
+            }
+
+            const bookingCard = document.getElementById('booking-card');
+            bookingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            clientSelect.focus();
+
+            showToast(`Cliente "${client.name}" listo para agendar turno.`);
+        }
+
+        // Eliminar cliente
+        function deleteClient(clientId) {
+            const client = salonState.clients.find(c => c.id === clientId);
+            if (!client) return;
+
+            const linkedAppts = salonState.appointments.filter(a => a.clientId === clientId).length;
+            const msg = linkedAppts > 0
+                ? `${client.name} tiene ${linkedAppts} turno(s) en la agenda. Si eliminas su ficha, también se eliminarán esos turnos.`
+                : `¿Deseas eliminar permanentemente la ficha de ${client.name}?`;
+
+            openConfirmModal('Eliminar Ficha de Cliente', msg, () => {
+                salonState.clients = salonState.clients.filter(c => c.id !== clientId);
+                salonState.appointments = salonState.appointments.filter(a => a.clientId !== clientId);
+                showToast(`Cliente "${client.name}" eliminado.`);
+                renderAll();
+            });
+        }
+
+        // ======================================================================
+        // MÓDULO 2: RENDERIZADO Y ACCIONES DE TURNOS / CITAS
+        // ======================================================================
+        function renderAppointments() {
+            const container = document.getElementById('appts-list');
+            const fDate = document.getElementById('filter-date').value;
+            const fStatus = document.getElementById('filter-status').value;
+            const fStylist = document.getElementById('filter-stylist').value;
+
+            let filtered = [...salonState.appointments];
+
+            if (fDate) {
+                filtered = filtered.filter(a => a.date === fDate);
+            }
+            if (fStatus !== 'ALL') {
+                filtered = filtered.filter(a => a.status === fStatus);
+            }
+            if (fStylist !== 'ALL') {
+                filtered = filtered.filter(a => a.stylist === fStylist);
+            }
+
+            // Ordenar cronológicamente por fecha y hora
+            filtered.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+            document.getElementById('appts-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'turno' : 'turnos'}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state">No hay turnos que coincidan con los filtros seleccionados.<br>Usa el formulario superior para agendar una cita.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(appt => {
+                const client = salonState.clients.find(c => c.id === appt.clientId);
+                const clientName = client ? client.name : 'Cliente eliminado';
+                const clientHair = client ? ` · ${client.hairType}` : '';
+                const catalog = SERVICES_CATALOG[appt.service] || { price: appt.price || 0, duration: appt.duration || 60 };
+                const price = appt.price || catalog.price;
+                const duration = appt.duration || catalog.duration;
+
+                return `
+                    <article class="appt-card status-${escapeHtml(appt.status)}">
+                        <div class="appt-top">
+                            <span class="appt-datetime">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                ${formatDateReadable(appt.date)} &middot; ${escapeHtml(appt.time)} hrs
+                            </span>
+                            <span class="status-badge ${escapeHtml(appt.status)}">${escapeHtml(appt.status)}</span>
+                        </div>
+
+                        <div class="appt-main-row">
+                            <div>
+                                <div class="appt-service">${escapeHtml(appt.service)}</div>
+                                <div class="appt-client-line">
+                                    Cliente: <strong>${escapeHtml(clientName)}</strong>${escapeHtml(clientHair)}
+                                </div>
+                            </div>
+                            <div class="appt-price-pill">
+                                <div class="appt-price">$${price}</div>
+                                <div class="appt-duration">${duration} min</div>
+                            </div>
+                        </div>
+
+                        ${appt.notes ? `<div class="appt-notes"><strong>Nota:</strong> ${escapeHtml(appt.notes)}</div>` : ''}
+
+                        <div class="appt-footer">
+                            <span class="stylist-chip">Estilista: ${escapeHtml(appt.stylist)}</span>
+
+                            <div class="appt-actions">
+                                ${appt.status === 'Pendiente' ? `
+                                    <button type="button" class="btn btn-rosegold-soft btn-sm" onclick="changeApptStatus('${appt.id}', 'Confirmada')">
+                                        Confirmar
+                                    </button>
+                                ` : ''}
+                                ${appt.status !== 'Completada' ? `
+                                    <button type="button" class="btn btn-plum btn-sm" onclick="changeApptStatus('${appt.id}', 'Completada')">
+                                        Completar
+                                    </button>
+                                ` : ''}
+                                <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteAppt('${appt.id}')">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Agendar nuevo turno con prevención de conflictos de horario
+        document.getElementById('appt-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const clientId = document.getElementById('appt-client').value;
+            const service = document.getElementById('appt-service').value;
+            const stylist = document.getElementById('appt-stylist').value;
+            const date = document.getElementById('appt-date').value;
+            const time = document.getElementById('appt-time').value;
+            const notes = document.getElementById('appt-notes').value.trim();
+
+            if (!clientId || !date || !time) {
+                showToast('Selecciona un cliente, fecha y hora para el turno.', 'error');
+                return;
+            }
+
+            // Prevención de conflicto: mismo estilista, misma fecha y misma hora
+            const conflict = salonState.appointments.find(
+                a => a.stylist === stylist && a.date === date && a.time === time
+            );
+
+            if (conflict) {
+                const conflictClient = salonState.clients.find(c => c.id === conflict.clientId);
+                const who = conflictClient ? conflictClient.name : 'otro cliente';
+                showToast(`Conflicto de horario: ${stylist} ya tiene cita con ${who} el ${formatDateReadable(date)} a las ${time}.`, 'warning');
+                return;
+            }
+
+            const serviceMeta = SERVICES_CATALOG[service] || { price: 30, duration: 60 };
+
+            salonState.appointments.push({
+                id: generateId(),
+                clientId,
+                service,
+                stylist,
+                date,
+                time,
+                price: serviceMeta.price,
+                duration: serviceMeta.duration,
+                status: 'Pendiente',
+                notes
+            });
+
+            document.getElementById('appt-notes').value = '';
+            showToast(`Turno de ${service} agendado para el ${formatDateReadable(date)} a las ${time}.`);
+            renderAll();
+        });
+
+        // Cambiar estado de cita
+        function changeApptStatus(apptId, newStatus) {
+            const appt = salonState.appointments.find(a => a.id === apptId);
+            if (!appt) return;
+            appt.status = newStatus;
+            showToast(`Estado del turno actualizado a "${newStatus}".`);
+            renderAll();
+        }
+
+        // Eliminar cita
+        function deleteAppt(apptId) {
+            openConfirmModal(
+                'Eliminar Turno',
+                '¿Seguro que deseas cancelar y eliminar este turno de la agenda?',
+                () => {
+                    salonState.appointments = salonState.appointments.filter(a => a.id !== apptId);
+                    showToast('Turno eliminado de la agenda.');
+                    renderAll();
+                }
+            );
+        }
+
+        // Eventos de búsqueda y filtros
+        document.getElementById('client-search').addEventListener('input', renderClients);
+        document.getElementById('filter-date').addEventListener('change', renderAppointments);
+        document.getElementById('filter-status').addEventListener('change', renderAppointments);
+        document.getElementById('filter-stylist').addEventListener('change', renderAppointments);
+
+        function clearAgendaFilters() {
+            document.getElementById('filter-date').value = '';
+            document.getElementById('filter-status').value = 'ALL';
+            document.getElementById('filter-stylist').value = 'ALL';
+            renderAppointments();
+        }
+
+        // ======================================================================
+        // CARGAR DATOS DE EJEMPLO Y EXPORTAR RESPALDO JSON
+        // ======================================================================
+        function loadSampleSalonData() {
+            const applyDemo = () => {
+                const c1 = generateId();
+                const c2 = generateId();
+                const c3 = generateId();
+                const c4 = generateId();
+
+                salonState = {
+                    clients: [
+                        {
+                            id: c1,
+                            name: 'Isabella Valdivieso',
+                            phone: '+593 99 814 2210',
+                            hairType: 'Teñido / Decolorado',
+                            preferredService: 'Balayage / Mechas',
+                            formula: 'Decoloración con plex 20 vol + Matiz 9.12 + 9.21 (10 vol). Usar mascarilla ácida.'
+                        },
+                        {
+                            id: c2,
+                            name: 'Camila Andrade',
+                            phone: '+593 98 302 7741',
+                            hairType: 'Rizado',
+                            preferredService: 'Tratamiento Capilar Hidratante',
+                            formula: 'Corte en seco técnica curly. Sin sulfatos ni siliconas pesadas; cuero cabelludo sensible.'
+                        },
+                        {
+                            id: c3,
+                            name: 'Mariana Espinoza',
+                            phone: '+593 99 540 1198',
+                            hairType: 'Ondulado',
+                            preferredService: 'Alisado / Keratina',
+                            formula: 'Keratina orgánica libre de formol. Planchado a 210°C en puntas por porosidad media.'
+                        },
+                        {
+                            id: c4,
+                            name: 'Lucía Benítez',
+                            phone: '+593 96 771 9034',
+                            hairType: 'Liso',
+                            preferredService: 'Coloración Completa',
+                            formula: 'Base 6.0 + 6.7 (1:1) con oxidante 20 vol en crecimiento (35 min).'
+                        }
+                    ],
+                    appointments: [
+                        {
+                            id: generateId(),
+                            clientId: c1,
+                            service: 'Balayage / Mechas',
+                            stylist: 'Valeria M. - Colorista',
+                            date: getTodayISO(),
+                            time: '09:30',
+                            price: 95,
+                            duration: 180,
+                            status: 'Confirmada',
+                            notes: 'Retoque de contorno y matiz frío perlado.'
+                        },
+                        {
+                            id: generateId(),
+                            clientId: c2,
+                            service: 'Tratamiento Capilar Hidratante',
+                            stylist: 'Camila S. - Tratamientos',
+                            date: getTodayISO(),
+                            time: '11:30',
+                            price: 35,
+                            duration: 60,
+                            status: 'Pendiente',
+                            notes: 'Nutrición profunda con vapor de ozono.'
+                        },
+                        {
+                            id: generateId(),
+                            clientId: c4,
+                            service: 'Corte y Styling',
+                            stylist: 'Mateo R. - Corte & Estilo',
+                            date: getTodayISO(),
+                            time: '15:00',
+                            price: 25,
+                            duration: 45,
+                            status: 'Completada',
+                            notes: 'Corte bob largo con movimiento y brushing suave.'
+                        },
+                        {
+                            id: generateId(),
+                            clientId: c3,
+                            service: 'Alisado / Keratina',
+                            stylist: 'Sofía G. - Estilista Senior',
+                            date: addDaysISO(1),
+                            time: '10:00',
+                            price: 80,
+                            duration: 150,
+                            status: 'Confirmada',
+                            notes: 'Mantenimiento semestral completo.'
+                        }
+                    ]
+                };
+
+                document.getElementById('client-search').value = '';
+                clearAgendaFilters();
+                showToast('Datos de ejemplo cargados (4 clientes y 4 turnos).');
+                renderAll();
+            };
+
+            if (salonState.clients.length > 0 || salonState.appointments.length > 0) {
+                openConfirmModal(
+                    'Cargar Datos de Ejemplo',
+                    'Esto reemplazará los registros actuales con clientes y turnos de demostración de SalonLux. ¿Deseas continuar?',
+                    applyDemo
+                );
+            } else {
+                applyDemo();
+            }
+        }
+
+        function exportSalonJSON() {
+            const payload = {
+                application: 'SalonLux — Gestión de Peluquería y Estilismo',
+                exportedAt: new Date().toISOString(),
+                totals: {
+                    clients: salonState.clients.length,
+                    appointments: salonState.appointments.length
+                },
+                data: salonState
+            };
+
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `salonlux-respaldo-${getTodayISO()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Respaldo JSON exportado correctamente.');
+        }
+
+        // ======================================================================
+        // INICIALIZACIÓN AL CARGAR LA PÁGINA
+        // ======================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('appt-date').value = getTodayISO();
+
+            const hasExistingData = hydrateData();
+            if (!hasExistingData) {
+                // Precarga inicial ligera para demostración inmediata
+                const c1 = generateId();
+                const c2 = generateId();
+                salonState = {
+                    clients: [
+                        {
+                            id: c1,
+                            name: 'Isabella Valdivieso',
+                            phone: '+593 99 814 2210',
+                            hairType: 'Teñido / Decolorado',
+                            preferredService: 'Balayage / Mechas',
+                            formula: 'Decoloración con plex 20 vol + Matiz 9.12 + 9.21 (10 vol).'
+                        },
+                        {
+                            id: c2,
+                            name: 'Camila Andrade',
+                            phone: '+593 98 302 7741',
+                            hairType: 'Rizado',
+                            preferredService: 'Tratamiento Capilar Hidratante',
+                            formula: 'Corte en seco técnica curly. Sin sulfatos; cuero cabelludo sensible.'
+                        }
+                    ],
+                    appointments: [
+                        {
+                            id: generateId(),
+                            clientId: c1,
+                            service: 'Balayage / Mechas',
+                            stylist: 'Valeria M. - Colorista',
+                            date: getTodayISO(),
+                            time: '10:30',
+                            price: 95,
+                            duration: 180,
+                            status: 'Confirmada',
+                            notes: 'Retoque de contorno y matiz frío perlado.'
+                        }
+                    ]
+                };
+            }
+
+            renderAll();
+        });
+    </script>
+</body>
+</html>
